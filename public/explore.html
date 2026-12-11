@@ -1,25 +1,46 @@
 <html>
 
 <head>
-    <title>Our Customers!</title>
+    <title>Explore Art</title>
+    <link rel="stylesheet" href="style.css">
     <script src="explore.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dist/style.css" /> -->
+
 </head>
 
-<body>
-    <h1>Our Customers!</h1>
-    <form onsubmit="createCustomer(); return false;">
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" required>
-        <br>
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" required>
-        <br>
-        <label for="state">State:</label>
-        <input type="text" id="state" maxlength="2" required>
-        <br>
-        <br>
-        <input type="submit" name="Add Customer">
-    </form>
+<body class="explore-body">
+   <!---Navigator-->
+     <nav id="main-nav">
+          <p> Art Explorer </p>
+            <ul>
+                <li>
+                    <a href="explore.html"> Explore </a>
+                </li>
+                <li>
+                    <a href="galleries.html"> My Galleries </a>
+                </li>
+                <li>
+                    <a href="about.html"> About </a>
+                </li>
+                <li>
+                    <a href="account.html"> Account </a>
+                </li>
+            </ul>
+
+        </nav>
+       <!--main content-->
+        <main id="main-content">
+            <!--Search Bar-->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for art..." >
+                <button type="button" id="search-button">
+                <i class="fa-solid fa-magnifying-glass fa-width-auto" style="color: hsl(103, 13%, 55%);"></i>
+                </button>
+            </div>
+
+        </main>
 </body>
 
 </html>
