@@ -1,68 +1,73 @@
-async function createCustomer() {
-  await fetch(`/customer`, {
-    method: 'POST',
-    body: JSON.stringify({
-      firstName: `${document.getElementById('firstName').value}`,
-      lastName: `${document.getElementById('lastName').value}`,
-      state: `${document.getElementById('state').value}`,
-    }),
-    headers: {
-      'content-type': 'application/json',
-    },
-  }).then((result) => result.json());
+async function searchArtworks(){
+  const searchTerm = document.getElementById('search-input').value.trim();
 
-  await loadCustomerData();
-}
+  const resultContainer = document.getElementById('art-results'); /// clear
+  resultContainer.innerHTML =' ';
 
-async function loadCustomerData() {
-  await fetch('/customers')
-    .then((result) => result.json())
-    .then((resultJson) => {
-      console.log(`Result JSON`, resultJson);
-      const table = document.createElement('table');
-      table.setAttribute('id', 'customerInfoTable');
-      const tableRow = document.createElement('tr');
+  if (!searchTerm) {
+    alert('Please enter a Search Term.');
+    return;
+  }
 
-      const tableHeadingFirstName = document.createElement('th');
-      tableHeadingFirstName.innerHTML = 'First Name';
+  
+  await fetch (`/api/artworks?q=${encodeURIComponent(searchTerm)}`)
+  .then((result) => result.json())
+  .then((resultJson) => {
+      console.log(`Result from MET`, resultJson);
 
-      const tableHeadingLastName = document.createElement('th');
-      tableHeadingLastName.innerHTML = 'Last Name';
-
-      const tableHeadingState = document.createElement('th');
-      tableHeadingState.innerHTML = 'State';
-
-      tableRow.appendChild(tableHeadingFirstName);
-      tableRow.appendChild(tableHeadingLastName);
-      tableRow.appendChild(tableHeadingState);
-
-      table.appendChild(tableRow);
-
-      // Add Data to the table
-      resultJson.forEach((customer) => {
-        const customerTableRow = document.createElement('tr');
-        const customerTableFirstName = document.createElement('td');
-        const customerTableLastName = document.createElement('td');
-        const customerTableState = document.createElement('td');
-
-        customerTableFirstName.innerHTML = customer['customer_first_name'];
-        customerTableLastName.innerHTML = customer['customer_last_name'];
-        customerTableState.innerHTML = customer['customer_state'];
-
-        customerTableRow.appendChild(customerTableFirstName);
-        customerTableRow.appendChild(customerTableLastName);
-        customerTableRow.appendChild(customerTableState);
-
-        table.appendChild(customerTableRow);
-      });
-
-      const preExistingTable = document.getElementById('customerInfoTable');
-      if (preExistingTable) {
-        preExistingTable.remove();
-      }
-
-      document.body.appendChild(table);
+      resultJson.forEach((artwork) => {
+    addArtWorkCard(
+      artwork.primaryImageSmall,
+      artwork.title,
+      artwork.artistDisplayName,
+      'The MET'
+    );
+                                    });  
     });
-}
+  
+  }
 
-window.onload = loadCustomerData;
+  function addArtWorkCard(imageURL, title, artist, museum){
+    const resultContainer = document.getElementById('art-results');
+
+    const artworkCard = document.createElement('div');
+      artworkCard.className = 'artwork-card';
+
+    const artworkImg = document.createElement('img');
+      artworkImg.src = imageURL;
+      artworkImg.width = 300;
+
+    const artworkTitle = document.createElement('h3');
+      artworkTitle.textContent = title;
+
+    const artworkArtist = document.createElement('p');
+      artworkArtist.textContent = artist;
+
+    const artworkMuseum = document.createElement('p');
+      artworkMuseum.textContent = museum;
+
+    artworkCard.appendChild(artworkImg);
+    artworkCard.appendChild(artworkTitle);
+    artworkCard.appendChild(artworkArtist);
+    artworkCard.appendChild(artworkMuseum);
+
+    resultContainer.appendChild(artworkCard);
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

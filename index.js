@@ -69,54 +69,8 @@ app.get('/api/artworks', async (req, res) => {
   }
 } );
 
-// API endpoint to fetch artworks from the Chicago API based on a search term//
-app.get('/api/chicago-artworks', async (req, res) => {
-  const searchTerm = req.query.q;
-  
-  if (!searchTerm) {
-    return res.status(400).json({ error: 'Search term is required' });
-  }
-
-  console.log(`Searching for artworks with term from Art Institute of Chicago: ${searchTerm}`);
-
-  const apiUrl = `https://api.artic.edu/api/v1/artworks/search?fields=id,title,artist_display,date_display,image_id,artwork_type_title&limit=10&q=${encodeURIComponent(searchTerm)}`;
-
- try {
-    const response = await fetch(apiUrl, 
-    {
-      headers: {
-         'AIC-User-Agent': 'ArtExplorer (stak@umd.edu)',
-         'Accept': 'application/json'
-      }
-    });
-    
-
-    if (!response.ok) {
-      res.status(502).json({ error: 'Failed to fetch artworks from Art Institute of Chicago' });
-      return;
-    }
-
-    const data = await response.json();
-    const artworks =[]
-
-    for (const artwork of data.data) {
-      if (artwork.artwork_type_title === 'Painting' && artwork.image_id) {
-        artwork.image_url = `${data.config.iiif_url}/${artwork.image_id}/full/843,/0/default.jpg`;
-        artworks.push(artwork);
-      }
-    }
-        res.json(artworks);
-
-   } catch (error) {
-      console.error('Error fetching artworks from AIC:', error);
-      res.status(500).json({ error: 'error' });
-  }
- });
-///////////
-
-
 app.listen(port, () => {
-  console.log(`App is available on port: ${port}`);
+  console.log(`http://localhost:${port}`);
 });
 
 
