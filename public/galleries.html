@@ -3,8 +3,9 @@
         <title> Galleries </title>
         <link rel="stylesheet" href="style.css">
         <script src="galleries.js" defer></script>
-
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     </head>
     
@@ -31,7 +32,7 @@
         <!--gallery container-->
         <div class="gallery-container">
             <div class="gallery-header">
-                
+
                 <div>
                 <h1>My Galleries</h1>
                 <p>Organize and revisit your saved paintings</p>
@@ -45,8 +46,37 @@
             <h2> Your Galleries </h2>
             
             <div id="galleries-list">
-            
-                <!-- Gallery items will be dynamically added here -->
+                <div class="swiper">
+                    <!-- Additional required wrapper -->
+                    <div class="swiper-wrapper">  
+                            <!-- Gallery items will be dynamically added here -->
+                        <div class="swiper-slide">
+                            <div class="gallery-card">
+                                <img src="..." alt="Gallery Cover Image">
+                                <h3>Gallery Name</h3>
+                                <p>Description of the gallery</p>
+                                
+                                <button class="view-gallery-button" onclick="viewGallery(1)">
+                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                    <span>View Gallery </span>
+                                </button>
+                                
+                            </div>
+                        </div>
+                       
+                         
+
+                        
+                         
+                    </div>
+                    
+                    <!-- If we need navigation buttons -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+
+                    <!-- If we need scrollbar -->
+                    <div class="swiper-scrollbar"></div>
+                </div>
             </div>
         </div>
 

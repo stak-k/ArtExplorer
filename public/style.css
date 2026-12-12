@@ -195,6 +195,69 @@ body {
     box-shadow: none;
 }
 
+/*Gallery Card*/
+.gallery-card {
+    background-color: #f9f3e6df;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin: 20px;
+    width: 400px;
+    text-align: center;
+    cursor: pointer;
+}
+.gallery-card h3 {
+    text-align: left;
+    margin-top: 15px;
+    color: #000000;
+    font-family: "georgia", serif;
+}
+.gallery-card p {
+    text-align: left;
+    color: #000000;
+    font-family: "georgia", serif;
+}
+.view-gallery-button {
+    align-self: left;
+    background-color: #6b8a5f;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    color: #F3E4C9;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.view-gallery-button:hover {
+    background-color:  #869B7E;
+}
+
+.view-gallery-button i {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5%;
+}
+
+.swiper{
+    width: 100%;
+    height: 350px;
+    padding-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.swiper-slide {
+    width: 380px;
+    
+}
+
 /*Creat Gallery popup*/
 #create-gallery-popup {
     display: none;
