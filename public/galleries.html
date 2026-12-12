@@ -27,6 +27,42 @@
                 </li>
             </ul>
         </nav>
-    
+
+        <!--gallery container-->
+        <div class="gallery-container">
+            <div class="gallery-header">
+                
+                <div>
+                <h1>My Galleries</h1>
+                <p>Organize and revisit your saved paintings</p>
+                </div>
+
+                <button id="create-gallery-button" onclick="openCreateGalleryPopup()">
+                <span> Create New Gallery </span>
+                <i>+</i>
+                </button>
+            </div>
+            <h2> Your Galleries </h2>
+            
+            <div id="galleries-list">
+            
+                <!-- Gallery items will be dynamically added here -->
+            </div>
+        </div>
+
+        <!--create-gallery-popup-->
+        <div id="create-gallery-popup" class="create-gallery-popup">
+            <div class="popup-content">
+                <h2>Create a New Gallery</h2>
+
+                <input type="text" id="gallery-name-input" placeholder="Enter gallery name..." >
+                
+                <div class="popup-buttons">
+                <button id="save-gallery-button" onclick="saveGallery()">Create</button>
+                <button id="cancel-gallery-button" onclick="closeCreateGalleryPopup()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
     </body>
     </html>
