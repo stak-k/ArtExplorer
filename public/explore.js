@@ -1,3 +1,5 @@
+let selectedArtworkID = null
+
 async function searchArtworks(){
   const searchTerm = document.getElementById('search-input').value.trim();
 
@@ -20,14 +22,15 @@ async function searchArtworks(){
       artwork.primaryImageSmall,
       artwork.title,
       artwork.artistDisplayName,
-      'The MET'
+      'The MET',
+      artwork.objectID
     );
                                     });  
     });
   
   }
 
-  function addArtWorkCard(imageURL, title, artist, museum){
+  function addArtWorkCard(imageURL, title, artist, museum, Id){
     const resultContainer = document.getElementById('art-results');
 
     const artworkCard = document.createElement('div');
@@ -35,7 +38,6 @@ async function searchArtworks(){
 
     const artworkImg = document.createElement('img');
       artworkImg.src = imageURL;
-      artworkImg.width = 300;
 
     const artworkTitle = document.createElement('h3');
       artworkTitle.textContent = title;
@@ -46,17 +48,32 @@ async function searchArtworks(){
     const artworkMuseum = document.createElement('p');
       artworkMuseum.textContent = museum;
 
+    const addGallerybutton = document.createElement('button');
+      addGallerybutton.className = 'add-gallery-button';
+      addGallerybutton.textContent = 'Add to gallery';
+
+      addGallerybutton.onclick = function() {
+        selectedArtworkID = Id;
+        document.getElementById('add-to-gallery-popup').style.display = 'flex';
+      };
+
+      /// addToGallery()
+      
     artworkCard.appendChild(artworkImg);
     artworkCard.appendChild(artworkTitle);
     artworkCard.appendChild(artworkArtist);
     artworkCard.appendChild(artworkMuseum);
+    artworkCard.appendChild(addGallerybutton);
 
     resultContainer.appendChild(artworkCard);
-
-
   }
 
+ /// function addToGallery(){ }
 
+ 
+function closeAddSellection() {
+        document.getElementById('add-to-gallery-popup').style.display = 'none';
+      }
 
 
 
