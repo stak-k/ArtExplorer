@@ -7,16 +7,34 @@ function closeCreateGalleryPopup(){
 }
 
 
-function saveGallery() {
+async function saveGallery() {
   const galleryName = document.getElementById('gallery-name-input').value.trim();
 
+    /// alert!!!!!! different then restraction 
     if (galleryName === '') {  
         alert('Please enter a gallery name.');
         return;
     }
 
     console.log(`Attempting to save Gallery: ${galleryName}`);
-}
+
+    const response = await fetch('/api/galleries', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: galleryName,
+      }),
+
+        headers: {
+          'content-type': 'application/json',
+    }, 
+  }).then((result) => result.json());
+
+    closeCreateGalleryPopup();
+    document.getElementById('gallery-name-input').value = '';
+
+    await loadGalleries();
+  }
+
 
 const gallerySwiper = new Swiper('.swiper', {
   // Optional parameters

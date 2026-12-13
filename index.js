@@ -86,6 +86,44 @@ app.get('/api/galleries', async (req, res) => {
   }
 });
 
+////
+app.post('/api/galleries', async (req, res) => {
+  console.log('Attempting to creat gallery');
+  console.log(`Request: ${JSON.stringify(req.body)}`);
+
+  const galleryName = req.body.name;
+ 
+
+  if (!galleryName || !galleryName.trim()) {
+    console.log(`Gallery Name: ${galleryName} is Invalid`);
+    res.statusCode = 400;
+    res.json({
+      message: `${galleryName} is not a valid, enter name`,
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('galleries')
+    .insert([
+      {
+        name: galleryName.trim() },
+    ])
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'Could not create gallery' });
+  } else {
+    console.log(`Created Gallery: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+
+////
+
 app.listen(port, () => {
   console.log(`http://localhost:${port}`);
 });
