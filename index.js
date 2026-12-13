@@ -86,7 +86,7 @@ app.get('/api/galleries', async (req, res) => {
   }
 });
 
-////
+//// Create Gallery
 app.post('/api/galleries', async (req, res) => {
   console.log('Attempting to creat gallery');
   console.log(`Request: ${JSON.stringify(req.body)}`);
@@ -122,7 +122,51 @@ app.post('/api/galleries', async (req, res) => {
   }
 });
 
-////
+//// add artwork to gallery
+app.post('/api/saved-artworks', async (req, res) => {
+  console.log('Attempting to save artwork');
+  console.log(`Request: ${JSON.stringify(req.body)}`);
+
+  const galleryId = req.body.gallery_id;
+  const artworkId = req.body.artwork_id;
+  const museum = req.body.museum;
+  const title = req.body.title;
+  const imageURL = req.body.image_url;
+
+  if (!galleryId || !artworkId || !imageURL) {
+    console.log(`Invalid value`);
+    res.statusCode = 400;
+    res.json({
+      message: `Missing information`,
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('saved_artworks')
+    .insert([
+      {
+        gallery_id: galleryId,
+        artwork_id: artworkId,
+        museum: museum,
+        title: title,
+        image_url: imageURL,
+       },
+    ])
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'Could not save Artwork to gallery', });
+  } else {
+    console.log(`Saved Artwork: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+///
+
 
 app.listen(port, () => {
   console.log(`http://localhost:${port}`);

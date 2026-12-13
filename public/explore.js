@@ -1,4 +1,6 @@
-let selectedArtworkID = null
+let selectedArtworkID = null;
+let selectedArtworkTitle = null;
+let selectedArtworkImage = null;
 
 async function searchArtworks(){
   const searchTerm = document.getElementById('search-input').value.trim();
@@ -54,12 +56,13 @@ async function searchArtworks(){
 
       addGallerybutton.onclick = function() {
         selectedArtworkID = Id;
+        selectedArtworkTitle = title;
+        selectedArtworkImage = imageURL
+
         document.getElementById('add-to-gallery-popup').style.display = 'flex';
         loadGalleriesOptions();
       };
 
-      /// addToGallery()
-      
     artworkCard.appendChild(artworkImg);
     artworkCard.appendChild(artworkTitle);
     artworkCard.appendChild(artworkArtist);
@@ -87,7 +90,32 @@ async function loadGalleriesOptions() {
 }
 
 
- /// function addToGallery(){ }
+async function addToGallery(){ 
+  const selectedGalleryId = document.getElementById(`select-gallery`).value;
+
+  if (selectedGalleryId === ' '){
+    alert('Please select a gallery!');
+    return;
+  }
+
+  await fetch(`api/saved-artworks`, {
+    method: 'POST',
+    body: JSON.stringify({
+      gallery_id: selectedGalleryId,
+      artwork_id: selectedArtworkID,
+      museum: 'The MET',
+      title: selectedArtworkTitle, 
+      image_url: selectedArtworkImage, 
+    }),
+
+    headers: {
+      'content-type': 'application/json',
+    },
+  }).then((result) => result.json());
+
+  closeAddSellection()
+}
+
 
 
 function closeAddSellection() {
