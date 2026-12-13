@@ -55,6 +55,7 @@ async function searchArtworks(){
       addGallerybutton.onclick = function() {
         selectedArtworkID = Id;
         document.getElementById('add-to-gallery-popup').style.display = 'flex';
+        loadGalleriesOptions();
       };
 
       /// addToGallery()
@@ -68,9 +69,27 @@ async function searchArtworks(){
     resultContainer.appendChild(artworkCard);
   }
 
+async function loadGalleriesOptions() {
+  await fetch ('api/galleries')
+    .then((result) => result.json())
+    .then((resultJson) => {
+      const gallerySelect = document.getElementById('select-gallery');
+      gallerySelect.innerHTML = '<option value=""> Select a Gallery</option>';
+
+      resultJson.forEach((gallery) => {
+        const option = document.createElement('option');
+        option.value = gallery.id;
+        option.textContent = gallery.name;
+
+        gallerySelect.appendChild(option)
+    });
+});
+}
+
+
  /// function addToGallery(){ }
 
- 
+
 function closeAddSellection() {
         document.getElementById('add-to-gallery-popup').style.display = 'none';
       }

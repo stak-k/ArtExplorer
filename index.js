@@ -69,6 +69,23 @@ app.get('/api/artworks', async (req, res) => {
   }
 } );
 
+app.get('/api/galleries', async (req, res) => {
+  console.log('Attempting to get all Galleries');
+
+  const { data, error } = await supabase.from('galleries').select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to retrieve galleries',
+    });
+  } else {
+    console.log(`Recieved Galleries: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+
 app.listen(port, () => {
   console.log(`http://localhost:${port}`);
 });
