@@ -38,9 +38,9 @@ async function saveGallery() {
 
 const gallerySwiper = new Swiper('.swiper', {
   // Optional parameters
-  slidesPerView: "auto",
+  slidesPerView: "2",
   direction: 'horizontal',
-  spaceBetween: 5,
+  spaceBetween: 3,
   
 
   // Navigation arrows
@@ -56,11 +56,35 @@ const gallerySwiper = new Swiper('.swiper', {
 });
 
 
-function viewGallery(galleryId, galleryName){
+async function viewGallery(galleryId, galleryName){
       console.log('selected gallery:', galleryId);
 
       document.getElementById('view-gallery-title').textContent = galleryName
       document.getElementById('view-gallery-popup').style.display = 'flex';
+
+      const galleryUI = document.getElementById('what-gallery-have');
+      galleryUI.innerHTML = ' ';
+
+    await fetch(`/api/saved-artworks?gallery_id=${galleryId}`)
+    .then((result) => result.json())
+    .then((resultJson) => {
+      console.log(`Saved Artwork`, resultJson);
+     
+      resultJson.forEach((artwork) => {
+          const artworkCard = document.createElement('div');
+            artworkCard.className = 'saved-artworks-card';
+
+          const savedArtworkImg = document.createElement('img');
+            savedArtworkImg.src = artwork.image_url;
+
+          const artworkTitle = document.createElement('h3');
+          artworkTitle.textContent = artwork.title;
+
+          galleryUI.appendChild(artworkCard);
+          artworkCard.appendChild(savedArtworkImg);
+          artworkCard.appendChild(artworkTitle);
+        });
+      });
 }
 
 function closeViewGallery() {
@@ -83,7 +107,11 @@ async function loadGalleries(){
 
         const galleryCard = document.createElement('div')
         galleryCard.className = 'gallery-card';
-
+       
+        //// show first img as cover
+        const galleryCover = document.createElement('img')
+        galleryCover.style.display = 'none';
+        galleryCover.alt = gallery.name;
   
         const galleryName = document.createElement('h3')
          galleryName.textContent = gallery.name;
@@ -96,14 +124,24 @@ async function loadGalleries(){
           viewGallery(gallery.id, gallery.name);
         };
 
-        galleryList.appendChild(gallerySlide)
-        gallerySlide.appendChild(galleryCard)
+        galleryList.appendChild(gallerySlide);
+        gallerySlide.appendChild(galleryCard);
+        galleryCard.appendChild(galleryCover);
         galleryCard.appendChild(galleryName);
         galleryCard.appendChild(viewButton);
-      });
+
+      fetch(`/api/saved-artworks?gallery_id=${gallery.id}`)
+        .then((result) => result.json())
+        .then((artworks) => {
+          if (artworks.length > 0) {
+            galleryCover.src = artworks[0].image_url;
+            galleryCover.style.display = 'block';
+          }
+        });
 
       gallerySwiper.update();
     });
+  });
 }
 
 window.onload = loadGalleries;

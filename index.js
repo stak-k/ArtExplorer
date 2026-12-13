@@ -167,6 +167,31 @@ app.post('/api/saved-artworks', async (req, res) => {
 });
 ///
 
+////view artwork in gallery
+app.get('/api/saved-artworks', async (req, res) => {
+  console.log('Attempting to get saved Artwork');
+  
+///https://www.geeksforgeeks.org/web-tech/express-js-req-query-property/
+  const galleryId = req.query.gallery_id;
+
+  const { data, error } = await supabase
+    .from('saved_artworks')
+    .select()
+    .eq( 'gallery_id', galleryId)
+    .order('id', { ascending: true });
+    
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'Could not pull saved Artwork', });
+  } else {
+    console.log(`Recived Artwork: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+//
 
 app.listen(port, () => {
   console.log(`http://localhost:${port}`);
