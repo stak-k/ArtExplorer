@@ -131,6 +131,7 @@ app.post('/api/saved-artworks', async (req, res) => {
   const artworkId = req.body.artwork_id;
   const museum = req.body.museum;
   const title = req.body.title;
+  const artist = req.body.artist;
   const imageURL = req.body.image_url;
 
   if (!galleryId || !artworkId || !imageURL) {
@@ -150,6 +151,7 @@ app.post('/api/saved-artworks', async (req, res) => {
         artwork_id: artworkId,
         museum: museum,
         title: title,
+        artist: artist,
         image_url: imageURL,
        },
     ])

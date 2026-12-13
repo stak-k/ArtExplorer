@@ -79,7 +79,9 @@ async function viewGallery(galleryId, galleryName){
 
           const glightboxGall = document.createElement('a') 
           glightboxGall.href = artwork.image_url;
+          glightboxGall.setAttribute('data-description', artwork.artist);
           glightboxGall.className = 'glightbox';
+
 
           const artworkTitle = document.createElement('h3');
           artworkTitle.textContent = artwork.title;
