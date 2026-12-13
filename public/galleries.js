@@ -77,15 +77,23 @@ async function viewGallery(galleryId, galleryName){
           const savedArtworkImg = document.createElement('img');
             savedArtworkImg.src = artwork.image_url;
 
+          const glightboxGall = document.createElement('a') 
+          glightboxGall.href = artwork.image_url;
+          glightboxGall.className = 'glightbox';
+
           const artworkTitle = document.createElement('h3');
           artworkTitle.textContent = artwork.title;
 
           galleryUI.appendChild(artworkCard);
-          artworkCard.appendChild(savedArtworkImg);
+          artworkCard.appendChild(glightboxGall);
+          glightboxGall.appendChild(savedArtworkImg);
           artworkCard.appendChild(artworkTitle);
+
+          lightbox.reload()
         });
       });
 }
+  const lightbox = GLightbox();
 
 function closeViewGallery() {
       document.getElementById('view-gallery-popup').style.display = 'none';
