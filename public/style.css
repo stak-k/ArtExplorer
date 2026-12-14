@@ -490,3 +490,39 @@ body {
    margin: 15px auto;
 
 }
+
+/*About*/
+
+#about-container{
+    margin: auto;
+    margin-left: 10px;
+}
+#about-container hr {
+    margin: 10px;
+}
+
+#about-container h2 {
+    color:#6b8a5f;
+}
+
+#bri{
+    text-align: center;
+}
+#bri h1 {
+    color:#6b8a5f;
+
+}
+
+#bri p {
+    color: #7e7e7e;
+    line-height: 1;
+}
+#souces{
+    align-items: center;
+}
+#sources img {
+    width: 180px;
+    height: auto;
+    display: flex;
+    margin: auto;
+}
