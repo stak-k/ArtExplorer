@@ -5,7 +5,7 @@ favorites into community galleries. It provides a simple way to explore art thro
 terms and share collections within communities.
 
 ### Demo 
-([ArtExplorer] (https://art-explorer-weld.vercel.app/))
+[ArtExplorer](https://art-explorer-weld.vercel.app/)
 ### Project Description and Structure
 
 
