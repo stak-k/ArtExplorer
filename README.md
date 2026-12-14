@@ -5,7 +5,7 @@ favorites into community galleries. It provides a simple way to explore art thro
 terms and share collections within communities.
 
 ### Demo 
-[ArtExplorer] (https://art-explorer-weld.vercel.app/)
+([ArtExplorer] (https://art-explorer-weld.vercel.app/))
 ### Project Description and Structure
 
 
@@ -20,6 +20,6 @@ The application was developed and tested primarily in Google Chrome on a desktop
 
 FrontEnd: HTML, CSS, JavaScript
 BackEnd: Node, Express
-API: [`The Metropolitan Museum of Art Collection`]([https://metmuseum.github.io/](https://metmuseum.github.io/)) 
+API:([`The Metropolitan Museum of Art Collection`](https://metmuseum.github.io/)) 
 
 
