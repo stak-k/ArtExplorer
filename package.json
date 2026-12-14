@@ -1,17 +1,17 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "art-explorer",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
+  "description": "Final Project",
+  "homepage": "https://github.com/stak-k/ArtExplorer",
   "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
+    "url": "https://github.com/stak-k/ArtExplorer/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
+    "url": "git+https://github.com/stak-k/ArtExplorer"
   },
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Serra Tak",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
