@@ -35,7 +35,6 @@ body {
 }
 
 #main-nav li {
-    font-family: Georgia, serif;
     display: inline-block;
     padding: 10px 20px;
 }
@@ -81,6 +80,11 @@ body {
     transform: scale(1.5);
 }
 
+#wait{
+    color: #6b8a5f;
+    text-align: center;
+
+}
 
 /*explore: art-results*/
 
@@ -118,7 +122,7 @@ body {
     border-radius: 5px;
     cursor: pointer;
     font-size: 16px;
-    transition: background-color 0.3s;
+    transition: 0.3s;
 }
 
 .add-gallery-button:hover {
@@ -369,7 +373,6 @@ body {
 .saved-artworks-card img {
     width: 100%;
     height: 200px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 1);
     object-fit: contain;
     
 }

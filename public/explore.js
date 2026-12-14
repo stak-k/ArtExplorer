@@ -3,9 +3,9 @@ let selectedArtworkTitle = null;
 let selectedArtworkImage = null;
 let selectedArtworkArtist = null;
 
+
 async function searchArtworks(){
   const searchTerm = document.getElementById('search-input').value.trim();
-
   const resultContainer = document.getElementById('art-results'); /// clear
   resultContainer.innerHTML =' ';
 
@@ -20,6 +20,18 @@ async function searchArtworks(){
   .then((resultJson) => {
       console.log(`Result from MET`, resultJson);
 
+      if (resultJson.error === 'No artworks found for the given search term') {
+    alert('No artworks found. Please try another search term.');
+    return; }
+
+      if (resultJson.error) {
+          console.log('MET API Error:', resultJson.error);
+          return; }
+
+        if (resultJson.length === 0) {
+            resultContainer.textContent = 'No artworks with available images were found.';
+            return; }
+
       resultJson.forEach((artwork) => {
     addArtWorkCard(
       artwork.primaryImageSmall,
@@ -29,8 +41,9 @@ async function searchArtworks(){
       artwork.objectID
     );
                                     });  
-    });
-  
+    
+    Explorelightbox.reload();                          
+       });
   }
 
   function addArtWorkCard(imageURL, title, artist, museum, Id){
@@ -41,6 +54,11 @@ async function searchArtworks(){
 
     const artworkImg = document.createElement('img');
       artworkImg.src = imageURL;
+
+    const glightboxGall = document.createElement('a') 
+     glightboxGall.href = imageURL;
+     glightboxGall.setAttribute('data-description', artist);
+     glightboxGall.className = 'glightbox';
 
     const artworkTitle = document.createElement('h3');
       artworkTitle.textContent = title;
@@ -65,7 +83,8 @@ async function searchArtworks(){
         loadGalleriesOptions();
       };
 
-    artworkCard.appendChild(artworkImg);
+    artworkCard.appendChild(glightboxGall);  
+    glightboxGall.appendChild(artworkImg);
     artworkCard.appendChild(artworkTitle);
     artworkCard.appendChild(artworkArtist);
     artworkCard.appendChild(artworkMuseum);
@@ -73,6 +92,8 @@ async function searchArtworks(){
 
     resultContainer.appendChild(artworkCard);
   }
+  const Explorelightbox = GLightbox();
+
 
 async function loadGalleriesOptions() {
   await fetch ('api/galleries')
@@ -119,7 +140,6 @@ async function addToGallery(){
 
   closeAddSellection()
 }
-
 
 
 function closeAddSellection() {

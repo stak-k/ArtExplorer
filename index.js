@@ -45,7 +45,7 @@ app.get('/api/artworks', async (req, res) => {
       return;
     }
     
-    const objectIDs = data.objectIDs.slice(0, 40);
+    const objectIDs = data.objectIDs.slice(0,200);
     const artworks = [];
 
     for (const objectID of objectIDs) {
