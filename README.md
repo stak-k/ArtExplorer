@@ -17,12 +17,12 @@ The application was developed and tested primarily in Google Chrome on a desktop
 
 ### Libaries, Languages, API, and Platforms
 
-- FrontEnd: HTML, CSS, JavaScript
-- BackEnd: Node, Express
-- API:[`The Metropolitan Museum of Art Collection`](https://metmuseum.github.io/)
-- JS Libaries: Swiper.js and GLightbox
-- Database: Supabase
-- Deployment: Vercel
+- **bold text**FrontEnd:**bold text** HTML, CSS, JavaScript
+- **bold text**BackEnd:**bold text** Node, Express
+- **bold text**API:**bold text** [`The Metropolitan Museum of Art Collection`](https://metmuseum.github.io/)
+- **bold text**JS Libaries:**bold text** Swiper.js and GLightbox
+- **bold text**Database:**bold text** Supabase
+- **bold text**Deployment:**bold text** Vercel
 
 # Developer Manuel 
 [Developer Manuel](/docs/developerManuel.md)
