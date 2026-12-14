@@ -20,6 +20,6 @@ The application was developed and tested primarily in Google Chrome on a desktop
 
 FrontEnd: HTML, CSS, JavaScript
 BackEnd: Node, Express
-API:([`The Metropolitan Museum of Art Collection`](https://metmuseum.github.io/)) 
+API:[`The Metropolitan Museum of Art Collection`](https://metmuseum.github.io/)
 
 
