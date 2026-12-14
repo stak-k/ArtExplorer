@@ -145,17 +145,3 @@ async function addToGallery(){
 function closeAddSellection() {
         document.getElementById('add-to-gallery-popup').style.display = 'none';
       }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
