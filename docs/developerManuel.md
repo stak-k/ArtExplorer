@@ -112,32 +112,97 @@ The application was primarily developed and tested using Google Chrome on a desk
 
 ## API Endpoint
 
+### GET /api/artworks
+
 ``` javascript
 app.get('/api/artworks') 
 ```
+**What is doing:** Search for artworks using MET API.
+**Parameter:** q
 
+Example request:
+
+``` 
+GET /api/artworks?q=women
+```
+The backend sends a search request to The MET API and retrieves artwork details for up to 200 matching artwork IDs.
+
+Only artworks with an available primaryImageSmall URL are included in the response.
+
+The endpoint returns a JSON array containing artwork information.
+
+If no matching artworks are found, it returns a 404 response. A missing search term returns a 400 response.
+
+
+### GET /api/galleries
 ``` javascript
 app.get('/api/galleries')
 ```
+**What is doing:** Retrieve all galleries from Supabase.
+
+Example request:
+```
+GET /api/galleries
+```
+The endpoint reads data from the *galleries *table and returns the gallery records as JSON.
+
+This endpoint is used to display available galleries and populate the gallery selection menu.
+
+
+### POST /api/galleries
 
 ``` javascript
 app.post('/api/galleries')
 ```
+**What is doing:** Creates new gallery.
 
-``` javascript
-app.post('/api/galleries')
+Example request: 
 ```
+POST /api/galleries
+```
+
+**But** JSON field name is required 
+
+The backend checks that a valid gallery name was provided, removes unnecessary spaces, and inserts the new gallery into the galleries table.
+
+The created gallery information is returned as JSON.
+
+
+### Get /api/saved-artworks
 
 ``` javascript
 app.get('/api/saved-artworks')
 ```
+**What is doing:** Retrieve artworks saved in a selected gallery.
+
+**Parameter:**  gallery_id
+
+Example request:
+```
+GET /api/saved-artworks?gallery_id=1
+```
+
+The backend uses the provided gallery ID to retrieve matching records from the saved_artworks table.
+
+Results are ordered by their record IDs in ascending order.
+
+This endpoint is used to display saved artworks and retrieve images for gallery covers.
+
+
+### POST /api/saved-artworks
 
 ``` javascript
 app.post('/api/saved-artworks')
 ```
+**What is doing:** Sves a selected artwork to an existing gallery.
 
-### API Error Handling
+Example request:
+```
+POST /api/saved-artworks
+```
+The backend checks that the gallery ID, artwork ID, and image URL are provided.
 
+It then inserts the artwork information into the saved_artworks table and returns the saved record as JSON.
 
 ## Development Decisions and Changes
 ### Museum API Selection & Struggle
