@@ -194,7 +194,7 @@ The application currently does not support private galleries or individual galle
 - [StackOverFlow](https://stackoverflow.com/questions/76861729/how-can-i-create-a-search-bar-that-will-search-my-website-pages)
 - [Font Awesome](https://fontawesome.com/icons/classic/solid/magnifying-glass?cv=auto&pc=hsla%28103%2C%2013%25%2C%2055%25%2C%201.00%29&sc=hsla%28103%2C%2013%25%2C%2055%25%2C%200.4%29)
 - [CSS Buttons](https://www.css-buttons.com/buttons/175/hover-animated-background-button-with-icon)
-- [SheCodes]((​​​https://www.shecodes.io/athena/4642-how-to-style-buttons-and-a-search-bar-with-css))
+- [SheCodes](​​​https://www.shecodes.io/athena/4642-how-to-style-buttons-and-a-search-bar-with-css)
 - [CSS Scan](https://getcssscan.com/css-buttons-examples)
 - [Youtube](https://www.youtube.com/watch?v=AF6vGYIyV8M)
 - [Icon](https://mdbootstrap.com/docs/vue/content-styles/icons/)
