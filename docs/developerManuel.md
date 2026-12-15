@@ -160,21 +160,21 @@ The application currently does not support private galleries or individual galle
 
 ## Known Issues and Limitations
 
-- **Search Performance** - 
-- **External Dependency** -
-- **Error Handling** - 
-- **Responsive Design** - 
-- **Owenership** - 
-- **Managment** - 
+- **Search Performance** - Artwork searches can take time since the application retrieves individual artwork information for up to 200 matching IDs.
+- **External Dependency** - Search function depends on the MET Collection API. Temporary API errors, unavailable artwork information, or missing images can affect search results.
+- **Error Handling** - Some API errors may require users to refresh the page and try again.
+- **Responsive Design** - The main features work on iOS Safari, but the layout is primarily designed for desktop browsers.
+- **Owenership / Managment** - The current version does not include authentication or gallery ownership. Visitors can create and contribute to shared galleries, but cannot manage private collections. Only the Platform Admin is able to delete any records and galleries
+
 
 ## Future Development
 
-- **Search Performance** - 
-- **Responsive Design** -
-- **Authentication** - 
-- **Owenership** - 
-- **Additional Museum APIs** - 
-- **Improve Error Handiling** - 
+- **Search Performance** - Reduce loading times and improve the handling of external API requests. Multiple "Result Pages" would be better.
+- **Responsive Design** - Optimize artwork cards, galleries, and navigation for smaller screens.
+- **Authentication** - Allow users to create accounts and log in.
+- **Owenership** - Allow users editing, renaming, or deleting galleries and saved artworks.
+- **Additional Museum APIs** - Investigate the image-access issues encountered with the Art Institute of Chicago API or explore other museum collections.
+- **Improve Error Handiling** - Display clearer messages and provide better recovery options when API requests fail.
 
 ## Development Resources and Referances
 
