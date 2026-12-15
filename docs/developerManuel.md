@@ -8,13 +8,23 @@ Application built with HTML, CSS, JavaScript, Node.js, Express, and Supabase. It
 
 ### Instalation
 1. Install [Node.js](https://nodejs.org/en/download)
-2. 
-3. 
-4. 
-5. 
+2. Clone repository.
+3. Open the project folder in VS Code or another code editor.
+4. Run ```npm install``` in the terminal to install the required packages.
 
 ### Dependencies & Libraries 
 
+- **Express.js:** Handles backend API endpoints and serves the application.
+- **Supabase JavaScript Client:** Connects the application to the Supabase database. *Its in index.js; better not touch that*
+- **dotenv:** Loads environment variables.
+- **body-parser:** Processes JSON request bodies.
+- **nodemon:** Restarts the local server during development.
+- **Swiper.js:** Displays community galleries in a carousel.
+- **GLightbox:** Displays enlarged artwork images.
+
+Swiper.js and GLightbox are included in the frontend through CDN links.
+
+**!!!** The required dependencies are already listed in the package.json file, which was originally provided as part of the INST377 Week 13 Sample Application. Future developers can continue using this file after updating the project information, such as the name, description, and repository details. *Running npm install will install the necessary dependencies*
 
 ### Environment Variables 
 Create a .env file in the main project directory and add:
@@ -52,6 +62,17 @@ Columns:
 - **created_at** - Date and time the artwork was saved
 
 ## Running the Application
+After installing the dependencies and configuring the .env file, run the following command in the terminal:
+
+```npm run start```
+
+The application starts a local Node.js server using nodemon.
+
+Open the following address in a web browser:
+
+[http://localhost:3000](http://localhost:3000)
+
+**!!!** The backend is defined in index.js, which handles API requests, the Supabase connection, and serving the frontend files.
 
 ### Project Structure
 | File  | Purpose |
@@ -154,24 +175,29 @@ The application currently does not support private galleries or individual galle
 ## Development Resources and Referances
 
 ### Aplication & Database
-[The Metropolitan Museum of Art Collection](https://metmuseum.github.io/)
-[Week 13 Sample Application]()
-[GeeksforGeeks]()
-[Supabase]()
-[Supabase]()
+- [The Metropolitan Museum of Art Collection](https://metmuseum.github.io/)
+- [Week 13 Sample Application](https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/blob/main/public/Customers.js)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/web-tech/express-js-req-query-property/)
+- [Supabase]()
+- [Supabase](https://supabase.com/docs/reference/javascript/using-filters-rangelte)
 
 ### FrontEnd Libraries
-[Swiper.js]()
-[GLightbox]()
-[Font Awesome]()
+- [Swiper.js](https://swiperjs.com/get-started#use-swiper-from-cdn)
+- [GLightbox](https://github.com/biati-digital/glightbox)
+- [Font Awesome](https://fontawesome.com/v4/get-started/)
 
-### Styling and Design
-[W3Schools]() 
-[W3Schools]() 
-[Color Hunt]()
-[Uiverse]()
-[CSS Buttons]()
-[SheCodes] 
-[CSS Scan]() 
+### Styling, Design, Inspration
+- [W3Schools](https://www.w3schools.com/css/css_grid_container.asp)
+- [W3Schools](https://www.w3schools.com/css/default.asp)
+- [Color Hunt](https://colorhunt.co/palettes/vintage)
+- [Uiverse](https://uiverse.io/)
+- [StackOverFlow](https://stackoverflow.com/questions/76861729/how-can-i-create-a-search-bar-that-will-search-my-website-pages)
+- [Font Awesome](https://fontawesome.com/icons/classic/solid/magnifying-glass?cv=auto&pc=hsla%28103%2C%2013%25%2C%2055%25%2C%201.00%29&sc=hsla%28103%2C%2013%25%2C%2055%25%2C%200.4%29)
+- [CSS Buttons](https://www.css-buttons.com/buttons/175/hover-animated-background-button-with-icon)
+- [SheCodes](​​​https://www.shecodes.io/athena/4642-how-to-style-buttons-and-a-search-bar-with-css)
+- [CSS Scan](https://getcssscan.com/css-buttons-examples)
+- [Youtube](https://www.youtube.com/watch?v=AF6vGYIyV8M)
+- [Icon](https://mdbootstrap.com/docs/vue/content-styles/icons/)
+
 
 
