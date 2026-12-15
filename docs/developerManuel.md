@@ -89,6 +89,10 @@ Open the following address in a web browser:
 | vercel.json  | Vercel deployment information / configuration |
 
 ### Deployment
+Deployed using Vercel.
+Vercel project must also have the required Supabase environment variables configured.
+
+[ArtExplorer](https://art-explorer-weld.vercel.app/)
 
 ## Testing
 
@@ -169,7 +173,7 @@ The application currently does not support private galleries or individual galle
 - **Responsive Design** -
 - **Authentication** - 
 - **Owenership** - 
-- **Additional museum APIs** - 
+- **Additional Museum APIs** - 
 - **Improve Error Handiling** - 
 
 ## Development Resources and Referances
