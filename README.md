@@ -6,8 +6,20 @@ terms and share collections within communities.
 
 ### Web Aplication Link
 [ArtExplorer](https://art-explorer-weld.vercel.app/)
+
 ### Project Description and Structure
 
+Art Explorer provides simple and interactive way to explore art. Users can search for artworks using keywords such as atist names, subject, art styles, time perioda. Search result display artwork images, titles and artist information.
+
+Users can view enlarged artwork images, save artworks to existing community galleries and create new galleries to inspire collections with other visitors.
+
+The application includes three main pages:
+
+**Explore:** Search for artworks, view images, and save artworks to galleries.
+
+**Galleries:** Create community galleries and explore saved artwork collections.
+
+**About:** Learn about the application, how to use it, and its artwork data source.
 
 ### Target Browser
 Art Explorer is primarily designed for desktop web browsers, including Google Chrome
