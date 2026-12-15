@@ -1,0 +1,177 @@
+# Art Explorer - Developer Manual
+This manual provides technical information for future developers who want to install, maintain, or improve Art Explorer.
+
+Art Explorer was developed using the INST377 Week 13 Sample Application as a starting template.
+
+## Instalation & Dependencies
+Application built with HTML, CSS, JavaScript, Node.js, Express, and Supabase. It retrieves artwork information from The Metropolitan Museum of Art Collection API.
+
+### Instalation
+1. Install [Node.js](https://nodejs.org/en/download)
+2. 
+3. 
+4. 
+5. 
+
+### Dependencies & Libraries 
+
+
+### Environment Variables 
+Create a .env file in the main project directory and add:
+
+**SUPABASE_URL** — URL of the Supabase project.
+
+**SUPABASE_KEY** — API key used by the backend to access Supabase.
+
+
+### Database Structure
+Art Explorer uses 2 Supabase table
+
+**Table 1** galleries
+
+Stores information about galleries
+
+Columns:
+
+- **id** - Unique gallery ID
+- **name** - Gallery name
+- **created_at** - Date and time the gallery was created
+
+**Table 2** saved_artworks
+
+Stores artworks added to community
+
+Columns:
+- **id** - Unique saved record ID
+- **gallery_id** - ID of the gallery containing the saved artwork
+- **artwork_id** - Artwork ID from the museum API
+- **museum** - Name of the museuum
+- **title** - Artwork title
+- **artists** - Artwork Artist's name
+- **image_url** - Artwork image URL
+- **created_at** - Date and time the artwork was saved
+
+## Running the Application
+
+### Project Structure
+| File  | Purpose |
+| ------------- | ------------- |
+| public/about.html  | About Page, information about the application  |
+| public/explore.html  | Explore Page   |
+| public/explore.js  | Artwork search and saving functionality  |
+| public/galleries.html  | Community Galleries page  |
+| public/galleries.js | Gallery creation and artwork display functionality  |
+| public/style.css  | Application overall styling |
+| README.md  | General Project documentation |
+| index.js  | Express server, API endpoints and Supabase connection  |
+| package.json  | Project information and dependencies |
+| vercel.json  | Vercel deployment information / configuration |
+
+### Deployment
+
+## Testing
+
+App tested manually during development and after deployment.
+
+### Manuel Testing
+
+- **Artwork Search** - Different keywords are entered on the explore page, and it is checked whether artwork results are displayed.
+- **Glightbox** - The artwork images were clicked to confirm that enlarged images could be viewed.
+- **Gallery Retrieval** - The galleries page was opened and checked to see if any of the available galleries from Supabase had loaded.
+- **Gallery Creation** - A new gallery was created and checked to see if it appeared in both lists (Supabase and UI).
+- **Saving Artworks** - An artwork was added to the gallery and checked to see if it was visible when viewing the gallery.
+- **Page Navigation** - Navigating between the Explore, Galleries, and About pages was seamless.
+
+### Browser Testing
+The application was primarily developed and tested using Google Chrome on a desktop computer. It was also tested on Safari on an iOS device. The main functions worked, although some layout elements were not perfectly aligned on the mobile screen.
+
+## API Endpoint
+
+``` javascript
+app.get('/api/artworks') 
+```
+
+``` javascript
+app.get('/api/galleries')
+```
+
+``` javascript
+app.post('/api/galleries')
+```
+
+``` javascript
+app.post('/api/galleries')
+```
+
+``` javascript
+app.get('/api/saved-artworks')
+```
+
+``` javascript
+app.post('/api/saved-artworks')
+```
+
+### API Error Handling
+
+
+## Development Decisions and Changes
+### Museum API Selection & Struggle
+The original project plan included two museum APIs: The Metropolitan Museum of Art and the Art Institute of Chicago.
+
+Both APIs were implemented during development. Although the Art Institute of Chicago API could return artwork metadata, image requests returned 403 Forbidden errors when we tried to display artwork images in the local application.
+
+Because displaying artwork images is an important part of Art Explorer, the project was simplified to use only The MET Collection API.
+
+### Authentication and Gallery Owenership 
+The original plan also included user registration, login, and private galleries.
+
+Supabase Authentication was implemented and tested during development. However, the application was redesigned as a public community gallery platform.
+
+Visitors can now create galleries and save artworks without registering or logging in.
+
+This change simplified the application and allowed development to focus on artwork discovery and community collections.
+
+The application currently does not support private galleries or individual gallery ownership.
+
+## Known Issues and Limitations
+
+- **Search Performance** - 
+- **External Dependency** -
+- **Error Handling** - 
+- **Responsive Design** - 
+- **Owenership** - 
+- **Managment** - 
+
+## Future Development
+
+- **Search Performance** - 
+- **Responsive Design** -
+- **Authentication** - 
+- **Owenership** - 
+- **Additional museum APIs** - 
+- **Improve Error Handiling** - 
+
+## Development Resources and Referances
+
+### Aplication & Database
+[The Metropolitan Museum of Art Collection](https://metmuseum.github.io/)
+[Week 13 Sample Application]()
+[GeeksforGeeks]()
+[Supabase]()
+[Supabase]()
+
+### FrontEnd Libraries
+[Swiper.js]()
+[GLightbox]()
+[Font Awesome]()
+
+### Styling and Design
+[W3Schools]() 
+[W3Schools]() 
+[Color Hunt]()
+[Uiverse]()
+[CSS Buttons]()
+[SheCodes] 
+[CSS Scan]() 
+
+
