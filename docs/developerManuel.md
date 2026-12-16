@@ -245,10 +245,9 @@ The application currently does not support private galleries or individual galle
 
 ### Aplication & Database
 - [The Metropolitan Museum of Art Collection](https://metmuseum.github.io/)
-- [Week 13 Sample Application](https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/blob/main/public/Customers.js)
+- [Week 13 Sample Application](https://github.com/anmoldash98/inst377-week13-sampleapp-fa26)
 - [GeeksforGeeks](https://www.geeksforgeeks.org/web-tech/express-js-req-query-property/)
-- [Supabase]()
-- [Supabase](https://supabase.com/docs/reference/javascript/using-filters-rangelte)
+- [Supabase](https://supabase.com/docs/reference/javascript/introduction)
 
 ### FrontEnd Libraries
 - [Swiper.js](https://swiperjs.com/get-started#use-swiper-from-cdn)
