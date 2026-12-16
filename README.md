@@ -9,7 +9,7 @@ terms and share collections within communities.
 
 ### Project Description and Structure
 
-Art Explorer provides simple and interactive way to explore art. Users can search for artworks using keywords such as atist names, subject, art styles, time perioda. Search result display artwork images, titles and artist information.
+Art Explorer provides simple and interactive way to explore art. Users can search for artworks using keywords such as artist names, subject, art styles, time periods. Search result display artwork images, titles and artist information.
 
 Users can view enlarged artwork images, save artworks to existing community galleries and create new galleries to inspire collections with other visitors.
 
@@ -27,7 +27,7 @@ and Safari.
 
 The application was developed and tested primarily in Google Chrome on a desktop computer. It was also tested on Safari on an iOS device. The main features worked successfully, although some layout elements were not perfectly aligned on the mobile screen.
 
-### Libaries, Languages, API, and Platforms
+### Libraries, Languages, API, and Platforms
 
 - **FrontEnd:** HTML, CSS, JavaScript
 - **BackEnd:** Node, Express
@@ -36,7 +36,7 @@ The application was developed and tested primarily in Google Chrome on a desktop
 - **Database:** Supabase
 - **Deployment:** Vercel
 
-# Developer Manuel 
-[Developer Manuel](/docs/developerManuel.md)
+# Developer Manual 
+[Developer Manual](/docs/developerManuel.md)
 
 

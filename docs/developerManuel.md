@@ -57,7 +57,7 @@ Columns:
 - **artwork_id** - Artwork ID from the museum API
 - **museum** - Name of the museuum
 - **title** - Artwork title
-- **artists** - Artwork Artist's name
+- **artist** - Artwork Artist's name
 - **image_url** - Artwork image URL
 - **created_at** - Date and time the artwork was saved
 
